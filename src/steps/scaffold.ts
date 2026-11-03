@@ -2,6 +2,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { create } from "create-better-t-stack";
 import type { StackConfig } from "../stack.ts";
+import { pinBetterAuth } from "./better-auth.ts";
 import { install } from "./lint.ts";
 
 /**
@@ -43,6 +44,7 @@ export async function scaffold(config: StackConfig) {
     throw new Error(`Better-T-Stack could not create the project: ${result.error.message}`);
   }
   const projectDirectory = result.value.projectDirectory;
+  await pinBetterAuth(projectDirectory);
   await install(config.packageManager, projectDirectory);
   return projectDirectory;
 }

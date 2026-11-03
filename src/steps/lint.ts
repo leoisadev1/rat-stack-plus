@@ -298,7 +298,7 @@ async function updateCn(root: string) {
   }
 }
 
-async function workspacePackages(root: string) {
+export async function workspacePackages(root: string) {
   const packages: string[] = [];
   for (const group of ["apps", "packages"]) {
     const groupDir = path.join(root, group);
