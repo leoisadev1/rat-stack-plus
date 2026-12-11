@@ -23,7 +23,9 @@ jobs:
       !(github.head_ref == 'changeset-release/main' &&
         github.event.pull_request.head.repo.full_name == github.repository &&
         github.event.pull_request.user.login == 'github-actions[bot]')
-    runs-on: tenki-standard-medium-4c-8g
+    # Fork PRs fall back to GitHub-hosted so strangers can't spend Instabox credits.
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'instabox-medium' }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +38,9 @@ jobs:
 
   verify:
     name: Types, lint, tests, package
-    runs-on: tenki-standard-medium-4c-8g
+    # Fork PRs fall back to GitHub-hosted so strangers can't spend Instabox credits.
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'instabox-medium' }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -54,7 +58,9 @@ jobs:
   node-22:
     name: Node 22.12 package
     # The oldest Node the package supports, per engines.
-    runs-on: tenki-standard-medium-4c-8g
+    # Fork PRs fall back to GitHub-hosted so strangers can't spend Instabox credits.
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'instabox-medium' }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
