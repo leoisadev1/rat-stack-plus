@@ -81,10 +81,7 @@ async function applyDevPorts(config: StackConfig) {
   await edit(path.join(root, "apps/web/vite.config.ts"), (source) => source.replace(/\n\s*server: \{\s*port: \d+,?\s*\},/, ""));
   await edit(path.join(root, "apps/web/next.config.ts"), allowDevHost);
   await edit(path.join(root, "README.md"), (source) =>
-    source
-      .replaceAll("http://localhost:3001", webUrl)
-      .replaceAll("http://localhost:5173", webUrl)
-      .replaceAll("http://localhost:3000", serverUrl),
+    source.replace(/http:\/\/localhost:(3000|3001|5173)\b/g, (_url, port: string) => (port === "3000" ? serverUrl : webUrl)),
   );
 }
 
