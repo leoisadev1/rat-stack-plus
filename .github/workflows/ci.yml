@@ -23,7 +23,7 @@ jobs:
       !(github.head_ref == 'changeset-release/main' &&
         github.event.pull_request.head.repo.full_name == github.repository &&
         github.event.pull_request.user.login == 'github-actions[bot]')
-    runs-on: tenki-standard-medium-4c-8g
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +36,7 @@ jobs:
 
   verify:
     name: Types, lint, tests, package
-    runs-on: tenki-standard-medium-4c-8g
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -54,16 +54,21 @@ jobs:
   node-22:
     name: Node 22.12 package
     # The oldest Node the package supports, per engines.
-    runs-on: tenki-standard-medium-4c-8g
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
+      # tsdown requires a newer Node than the installed CLI. Build before testing the minimum runtime.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: bun install --frozen-lockfile
+      - run: bun run build
       - uses: actions/setup-node@v6
         with:
           node-version: 22.12.0
           package-manager-cache: false
-      - run: bun install --frozen-lockfile
-      - run: bun run build
       - run: bun scripts/check-package.ts
