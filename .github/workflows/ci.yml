@@ -60,10 +60,15 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
+      # tsdown requires a newer Node than the installed CLI. Build before testing the minimum runtime.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: bun install --frozen-lockfile
+      - run: bun run build
       - uses: actions/setup-node@v6
         with:
           node-version: 22.12.0
           package-manager-cache: false
-      - run: bun install --frozen-lockfile
-      - run: bun run build
       - run: bun scripts/check-package.ts
